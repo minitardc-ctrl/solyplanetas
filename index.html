@@ -292,7 +292,8 @@ button {
 <div id="universe"></div>
 <div id="transition"></div>
 
-<audio id="music" src="imágenes/audio.mp3" loop preload="auto"></audio>
+<!-- MÚSICA -->
+<audio id="music" src="./imágenes/audio.mp3" loop preload="auto"></audio>
 
 <div id="start-screen">
     <button class="start-button" onclick="startStory()">
@@ -312,8 +313,9 @@ button {
 
     <div id="scene">
         <img id="story-image" src="" alt="Recuerdo">
+
         <video id="story-video" controls playsinline style="display:none">
-            <source src="imágenes/7.mp4" type="video/mp4">
+            <source src="./imágenes/7.mp4" type="video/mp4">
         </video>
     </div>
 
@@ -358,6 +360,7 @@ Te amo mucho. Nunca pienses que no. Si no fuera así, ¿por qué habría hecho t
 </div>
 
 <script>
+
 /* ESTRELLAS Y ASTEROIDES */
 
 const universe = document.getElementById("universe");
@@ -393,6 +396,10 @@ for (let i = 0; i < 8; i++) {
 let currentPage = 1;
 const totalPages = 29;
 
+/* RUTA CORREGIDA: CARPETA imágenes */
+
+const IMAGE_FOLDER = "./imágenes/";
+
 const story = document.getElementById("story");
 const startScreen = document.getElementById("start-screen");
 const scene = document.getElementById("scene");
@@ -426,6 +433,7 @@ function showPage() {
             letter.style.display = "flex";
             letterScroll.scrollTop = 0;
             startAutoScroll();
+
         } else {
             letter.style.display = "none";
             scene.style.display = "flex";
@@ -434,11 +442,14 @@ function showPage() {
                 image.style.display = "none";
                 video.style.display = "block";
                 video.currentTime = 0;
+
             } else {
                 video.pause();
                 video.style.display = "none";
                 image.style.display = "block";
-                image.src = "imagenes/" + currentPage + ".jpg";
+
+                // CARGA DE IMÁGENES CORREGIDA
+                image.src = IMAGE_FOLDER + currentPage + ".jpg";
             }
         }
 
@@ -544,6 +555,7 @@ document.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight") changePage(1);
     if (event.key === "ArrowLeft") changePage(-1);
 });
+
 </script>
 
 </body>
